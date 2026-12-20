@@ -2,24 +2,16 @@ import { createSign } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 const APP_ID = "6813145770";
-const VERSION = process.env.APP_STORE_VERSION || "1.0.15";
+const VERSION = process.env.APP_STORE_VERSION || "1.0.16";
 const KEY_ID = process.env.APP_STORE_CONNECT_KEY_ID;
 const ISSUER = process.env.APP_STORE_CONNECT_ISSUER_ID;
 const KEY_PATH = process.env.APP_STORE_CONNECT_API_KEY_PATH;
 const NOTES = {
   "fr-FR": [
-    "Nouvel accueil ALL IN RENT.",
-    "",
-    "• Recherche plus claire : ville, dates et catégories (voiture, moto, chauffeur, yacht).",
-    "• Trouvez un véhicule près de chez vous, sur la carte, partout dans le monde.",
-    "• Ouvrez une fiche complète : photos, caractéristiques, conditions de location et tarif.",
+    "Nouvelle icône ALL IN RENT.",
   ].join("\n"),
   "en-US": [
-    "A refreshed ALL IN RENT home.",
-    "",
-    "• Clearer search: city, dates and categories (cars, bikes, chauffeur, yachts).",
-    "• Find a vehicle near you on the map, anywhere in the world.",
-    "• Open a full listing: photos, specifications, rental conditions and price.",
+    "New ALL IN RENT app icon.",
   ].join("\n"),
 };
 
