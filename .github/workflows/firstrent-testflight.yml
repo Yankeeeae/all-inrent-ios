@@ -69,8 +69,13 @@ jobs:
         working-directory: ${{ steps.app.outputs.dir }}
         run: |
           xcodegen generate
-          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 2" "${{ steps.app.outputs.plist }}"
-          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.0" "${{ steps.app.outputs.plist }}"
+          if [ "${{ inputs.app }}" = "pro" ]; then
+            /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 2" "${{ steps.app.outputs.plist }}"
+            /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.0" "${{ steps.app.outputs.plist }}"
+          else
+            /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 3" "${{ steps.app.outputs.plist }}"
+            /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.1" "${{ steps.app.outputs.plist }}"
+          fi
           plutil -p "${{ steps.app.outputs.plist }}" | grep CFBundle
 
       - name: Write signing certificate
@@ -92,5 +97,5 @@ jobs:
           APP_STORE_CONNECT_API_KEY_PATH: ${{ github.workspace }}/${{ steps.app.outputs.dir }}/private_keys/AuthKey_${{ secrets.APP_STORE_CONNECT_KEY_ID }}.p8
           P12_PATH: ${{ github.workspace }}/${{ steps.app.outputs.dir }}/ios_distribution.p12
           P12_PASSWORD: allinrent-ci
-          SUBMIT_FOR_REVIEW: ${{ inputs.app == 'client' && 'true' || 'false' }}
+          SUBMIT_FOR_REVIEW: "false"
         run: fastlane release
